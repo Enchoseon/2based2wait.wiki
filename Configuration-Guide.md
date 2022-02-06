@@ -4,7 +4,9 @@
 - `auth`: Authentication type (*"mojang"* or *"microsoft"*)
 
 `discord`:
-- `webhookURL`: The Discord webhook to send updates on queue to
+- `webhook`:
+  - `position`: The Discord webhook to send updates on your position in queue
+  - `livechat`: The Discord webhook to relay livechat
 - `id`: ID of the Discord user to ping when below the `queueThreshold`
 
 `queueThreshold`: Minimum queue position before desktop notifications & Discord pings start getting sent
