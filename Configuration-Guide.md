@@ -7,7 +7,8 @@
 - `webhook`:
   - `position`: The Discord webhook to send updates on your position in queue
   - `livechat`: The Discord webhook to relay livechat
-- `id`: ID of the Discord user to ping when below the `queueThreshold`
+  - `sensitive`: The Discord webhook to send sensitive information
+- `id`: ID of the Discord user(s) to ping when below the `queueThreshold`
 
 `queueThreshold`: Minimum queue position before desktop notifications & Discord pings start getting sent
 
@@ -21,5 +22,6 @@
 - `version`: The version of Minecraft the server is on (e.g. *1.12.2*, *1.18.1*, etc.)
 
 `proxy`
-- `whitelist`: Whether to enforce a whitelist so that only the account that's being proxied can connect to the proxy (*true* or *false*)
+- `whitelist`: Array of playernames of accounts that are allowed to connect to the proxy
+- `onlineMode`: Whether to enable online-mode—probably shouldn't touch this (*true* or *false*)
 - `port`: Which port to connect to the proxy
