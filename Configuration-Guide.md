@@ -8,6 +8,7 @@
   - `position`: The Discord webhook to send updates on your position in queue
   - `livechat`: The Discord webhook to relay livechat
   - `sensitive`: The Discord webhook to send sensitive information
+- `id`: Color of Discord embeds sent to the webhooks
 - `id`: ID of the Discord user(s) to ping when below the `queueThreshold`
 
 `queueThreshold`: Minimum queue position before desktop notifications & Discord pings start getting sent
