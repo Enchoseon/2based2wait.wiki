@@ -1,6 +1,6 @@
 `account`:
-- `username`: The username or email of the account
-- `password`: The password of the account (only required for Mojang accounts—Microsoft accounts will get instructions to give application permissions in the console)
+- `username`: The username of the account
+- `password`: The password of the account (only required for Mojang accounts—Microsoft accounts will get instructions to give application permissions in the console, so just leave it empty)
 - `auth`: Authentication type (*"mojang"* or *"microsoft"*)
 
 `discord`:
@@ -35,3 +35,10 @@
 - `active`: Whether to create an ngrok tunnel (*true* or *false*)
 - `authToken`: The auth token for your Ngrok.io account
 - `region`: Tunnel region (e.g. *us*, *eu*, *au*, *ap*, *sa*, *jp*, or *in*)
+
+`coordination`
+- `active`: Whether to use a master config file and coordinator (*true* or *false*)
+- `masterConfigPath`: Path to the master config file.
+- `coordinatorPath`: Path to the coordinator file.
+
+*^ A guide on using the coordinator will be added once functionality is complete*
