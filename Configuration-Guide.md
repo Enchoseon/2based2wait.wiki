@@ -36,9 +36,7 @@
 - `authToken`: The auth token for your Ngrok.io account
 - `region`: Tunnel region (e.g. *us*, *eu*, *au*, *ap*, *sa*, *jp*, or *in*)
 
-`coordination`
+`coordination` (see: [How to Proxy Multiple Accounts](https://github.com/Enchoseon/2based2wait/wiki/How-to-Proxy-Multiple-Accounts))
 - `active`: Whether to use a master config file and coordinator (*true* or *false*)
 - `masterConfigPath`: Path to the master config file.
 - `coordinatorPath`: Path to the coordinator file.
-
-*^ A guide on using the coordinator will be added once functionality is complete*
