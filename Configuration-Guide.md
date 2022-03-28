@@ -13,7 +13,7 @@
 
 `queueThreshold`: Minimum queue position before desktop notifications & Discord pings start getting sent
 
-`reconnectInterval`: Time (in seconds) between each reconnection attempt
+`reconnectInterval`: Time (in seconds) between each reconnection attempt (see: [How to Auto-Reconnect with Supervisor](https://github.com/Enchoseon/2based2wait/wiki/How-to-Auto-Reconnect-with-Supervisor))
 
 `uncleanDisconnectInterval`: Time (in seconds) proxy will go without getting a single packet from 2B2T before assuming it was uncleanly disconnected and initiating a reconnect attempt
 
