@@ -5,9 +5,9 @@
 
 `discord` `{object}`:
 - `webhook` `{object}`:
-  - `position` `{string}`: The Discord webhook to send updates on your position in queue
+  - `spam` `{string}`: The Discord webhook to relay position in queue, new tunnels, connect/disconnects, and other spam
   - `livechat` `{string}`: The Discord webhook to relay livechat
-  - `sensitive` `{string}`: The Discord webhook to send tunnel and queue position notifications
+  - `status` `{string}`: The Discord webhook to relay pertinent info for connecting and nothing else (e.g. joining server)
 - `color` `{int}`: Color of Discord embeds sent to the webhooks in __decimal value__ (you can use [convertingcolors.com](https://convertingcolors.com) to find the decimal value of a color you want)
 - `id` `{int}`: ID of the Discord user(s) to ping when below the `queueThreshold`
 
