@@ -46,13 +46,18 @@
   - `priority` `{string}`: What foods will be eaten first (e.g. *saturation*, *foodPoints*, *effectiveQuality*)
   - `blacklist` `{string array}`: Array of foods that will not be eaten
 - `antiAfk` `{object}` (see: [respective documentation](https://github.com/Etiaro/mineflayer-antiafk)):
-  - `active` `{bool}`: Whether the proxy will antiAfk,
   - `actions` `{string array}`: Array of actions the proxy will do
   - `fishing` `{bool}`: Whether the proxy will fish
   - `chatting` {bool}: Whether the proxy will chat
   - `chatMessages` `{string array}`: Array of chat messages that will be sent
   - `chatInterval` `{int}`: Time (in milliseconds) between each chat message
 
-`coordination` `{object}` (see: [How to Proxy Multiple Accounts](https://github.com/Enchoseon/2based2wait/wiki/How-to-Proxy-Multiple-Accounts))
-- `active` `{bool}`: Whether to use a master config file and coordinator (*true* or *false*)
+`waitForControllerBeforeConnect` `{bool}`: Whether the proxy will wait for someone to connect to it before connecting to the server—only useful for accounts with priority queue
+
+`notify` `{object}` (should only turn these off if `waitForControllerBeforeConnect` is true):
+- `whenJoining` `{bool}`: Whether to send a toast & status webhook notification when joining server from queue
+- `whenBelowQueueThreshold` `{bool}`: Whether to send a toast & status webhook notification when dipping below `queueThreshold` in queue
+
+`coordination` `{object}` (see: [How to Proxy Multiple Accounts](https://github.com/Enchoseon/2based2wait/wiki/How-to-Proxy-Multiple-Accounts)):
+- `active` `{bool}`: Whether to use a master config file and coordinator
 - `path` `{string}`: Path to the folder where the shared master-config.json and coordinator.flag files should go
