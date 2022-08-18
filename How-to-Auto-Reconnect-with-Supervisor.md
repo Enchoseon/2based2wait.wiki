@@ -1,7 +1,13 @@
-2based2wait's auto-reconnect functionality is not something that can be enabled with the simple changing of a parameter in the config file.
+2based2wait is built to be capable of 24/7/365 uptime. In order to achieve this, we use [Supervisor](https://github.com/petruisfan/node-supervisor), a tiny script that will restart the proxy.
 
-When the proxy decides to auto-reconnect, it exits with an exit code of 0, or "success" to differentiate from simply crashing or being closed. Without a robust keep-alive library to restart the script, this simply results in it exiting.
+To get the proxy to autoreconnect, do the following:
+1. Install [Supervisor](https://github.com/petruisfan/node-supervisor) globally with `npm install supervisor - g`
+2. Start the proxy with [Supervisor](https://github.com/petruisfan/node-supervisor). You have two options: 
+  - Option 1: `npm run supervisor`
+    - The proxy will only restart when the program exits with an exit code of "success", which it does when it wants to autoreconnect. This means that if the proxy crashes in an unexpected way, it might not autoreconnect.
+  - Option 2: `npm run supervisorAllGasNoBrakes`
+    - The proxy will restart whenever the program exits. Use this robust setup for 24/7/365 uptime, but only after you're incredibly certain that your config is actually working.
 
-While libraries like [Forever](https://github.com/foreversd/forever) or [Nodemon](https://github.com/remy/nodemon) are popular solutions to keeping scripts online forever—and you should use them if your use case requires them—if you want the solution that's less overkill, I recommend [Supervisor](https://github.com/petruisfan/node-supervisor). Again, this boils down largely to personal preference and how you choose to organize your setup.
+---
 
-After installing supervisor globally with `npm install supervisor -g`, all you need to do to start a proxy with auto-reconnect is start it with `supervisor -n="success" proxy.js` rather than the usual node or npm command.
+*__Tip__: Autoreconnect should be one of the __last__ things you enable. Make sure your config is working before turning it on, or you'll end up with a constantly restarting script!*
