@@ -1,63 +1,86 @@
-`account` `{object}`:
-- `username` `{string}`: The username of the account (the in-game playername)
-- `password` `{string}`: The password of the account (only required for Mojang accounts, leave it empty for Microsoft accounts—Microsoft accounts will just get instructions in the console to put an token into microsoft.com/link)
-- `auth` `{string}`: Authentication type (*"mojang"* or *"microsoft"*)
-
-`discord` `{object}`:
-- `webhook` `{object}`:
-  - `spam` `{string}`: The Discord webhook to relay position in queue, new tunnels, connect/disconnects, and other spam
-  - `livechat` `{string}`: The Discord webhook to relay livechat
-  - `status` `{string}`: The Discord webhook to relay pertinent info for connecting and nothing else (e.g. joining server)
-- `color` `{int}`: Color of Discord embeds sent to the webhooks in __decimal value__ (you can use [convertingcolors.com](https://convertingcolors.com) to find the decimal value of a color you want)
-- `id` `{int}`: ID of the Discord user(s) to ping when below the `queueThreshold`
-
-`queueThreshold` `{int}`: Minimum queue position before desktop notifications & Discord pings start getting sent
-
-`reconnectInterval` `{int}`: Time (in seconds) between each reconnection attempt (see: [How to Auto-Reconnect with Supervisor](https://github.com/Enchoseon/2based2wait/wiki/How-to-Auto-Reconnect-with-Supervisor))
-
-`uncleanDisconnectInterval` `{int}`: Time (in seconds) proxy will go without getting a single packet from 2B2T before assuming it was uncleanly disconnected and initiating a reconnect attempt
-
-`log` `{object}`:
-- `active` `{bool}`: Whether to make logs
-- `cutoff` `{int}`: Maximum size a log can be (in bytes) before it gets split up
-- `filter` `{string array}`: Array of packets to not log (default settings are totally arbitrary and just there to stop your logs from ballooning in size if you don't configure these settings)
-
-`server` `{object}`:
-- `host` `{string}`: Address of the server to connect to
-- `version` `{string}`: The version of Minecraft the server is on (e.g. *1.12.2*, *1.18.1*, etc.)
-
-`proxy` `{object}`:
-- `whitelist` `{string array}`: Array of playernames of accounts that are allowed to connect to the proxy
-- `onlineMode` `{bool}`: Whether to enable online-mode—probably shouldn't touch this (*true* or *false*)
-- `port` `{int}`: Which port to connect to the proxy
-
-`ngrok` `{object}` (see: [respective documentation](https://github.com/bubenshchykov/ngrok)):
-- `active` `{bool}`: Whether to create an ngrok tunnel (*true* or *false*)
-- `authToken` `{string}`: The auth token for your Ngrok.io account
-- `region` `{string}`: Tunnel region (e.g. *us*, *eu*, *au*, *ap*, *sa*, *jp*, or *in*)
-
-`mineflayer` `{object}`:
-- `active` `{bool}`: Whether to enable Mineflayer
-- `autoQueueMainInterval` `{int}`: Time (in seconds) between every `/queue main` command
-- `killAura` `{object}`:
-  - `interval` `{int}`: Time (in seconds) between every attack attempt
-  - `blacklist` `{string array}`: Array of mobs that will not be attacked
-- `autoEat` `{object}` (see: [respective documentation](https://github.com/link-discord/mineflayer-auto-eat)):
-  - `priority` `{string}`: What foods will be eaten first (e.g. *saturation*, *foodPoints*, *effectiveQuality*)
-  - `blacklist` `{string array}`: Array of foods that will not be eaten
-- `antiAfk` `{object}` (see: [respective documentation](https://github.com/Etiaro/mineflayer-antiafk)):
-  - `actions` `{string array}`: Array of actions the proxy will do
-  - `fishing` `{bool}`: Whether the proxy will fish
-  - `chatting` {bool}: Whether the proxy will chat
-  - `chatMessages` `{string array}`: Array of chat messages that will be sent
-  - `chatInterval` `{int}`: Time (in milliseconds) between each chat message
-
-`waitForControllerBeforeConnect` `{bool}`: Whether the proxy will wait for someone to connect to it before connecting to the server—only useful for accounts with priority queue
-
-`notify` `{object}` (should only turn these off if `waitForControllerBeforeConnect` is true):
-- `whenJoining` `{bool}`: Whether to send a toast & status webhook notification when joining server from queue
-- `whenBelowQueueThreshold` `{bool}`: Whether to send a toast & status webhook notification when dipping below `queueThreshold` in queue
-
-`coordination` `{object}` (see: [How to Proxy Multiple Accounts](https://github.com/Enchoseon/2based2wait/wiki/How-to-Proxy-Multiple-Accounts)):
-- `active` `{bool}`: Whether to use a master config file and coordinator
-- `path` `{string}`: Path to the folder where the shared master-config.json and coordinator.flag files should go
+ - **account** `{type: object}`
+   - **username** `{type: string}` : The in-game playername of the account
+   - **password** `{type: string}` `{default: ""}` : The password of the account (only required for Mojang accounts, leave it empty for Microsoft accounts. Microsoft accounts will just get instructions in the console to put an token into [microsoft.com/link](https://microsoft.com/link)
+   - **auth** `{type: string}` `{default: "microsoft"}` : Authentication type (options: 'microsoft', 'mojang', 'offline')
+ - **discord** `{type: object}`
+   - **active** `{type: boolean}` `{default: false}` : Whether to send Discord webhooks
+   - **webhook** `{type: object}`
+     - **spam** `{type: string}` `{default: ""}` : Url of webhook to relay position in queue, new tunnels, connects/disconnects, and other spam
+     - **livechat** `{type: string}` `{default: ""}` : Url of webhook to relay livechat
+     - **status** `{type: string}` `{default: ""}` : Url of webhook to relay pertinent info for connecting and nothing else (e.g. joining server, low queue position)
+   - **color** `{type: number}` `{default: 2123412}` : Color of Discord embeds sent to the webhooks in **decimal value** (you can use convertingcolors.com to find the **decimal value** of a color you want)
+   - **id** `{type: string}` `{default: 0}` : ID of the Discord user or role to ping when below the queueThreshold
+ - **queueThreshold** `{type: number}` `{default: 21}` : Minimum queue position before desktop notifications & Discord pings start getting sent
+ - **reconnectInterval** `{type: number}` `{default: 69}` : Time (in seconds) between each reconnection attempt (see: [How to Auto-Reconnect with Supervisor](https://github.com/Enchoseon/2based2wait/wiki/How-to-Auto-Reconnect-with-Supervisor))
+ - **uncleanDisconnectInterval** `{type: number}` `{default: 420}` : Time (in seconds) proxy will go without getting a single packet from 2B2T before assuming it was uncleanly disconnected and initiating a reconnect attempt
+ - **log** `{type: object}`
+   - **active** `{type: object}`
+     - **error** `{type: boolean}` `{default: true}` : Whether to log errors
+     - **proxy** `{type: boolean}` `{default: true}` : Whether to log proxy status (e.g. connecting to server, starting Mineflayer, etc.)
+     - **chat** `{type: boolean}` `{default: true}` : Whether to log chat
+     - **bridgeClientPackets** `{type: boolean}` `{default: true}` : Whether to log packets being sent from the controller to the proxy
+     - **serverPackets** `{type: boolean}` `{default: true}` : Whether to log packets being sent from 2b2t to the proxy
+   - **cutoff** `{type: number}` `{default: 42069}` : Maximum size a log file can be (in bytes) before it gets split up
+   - **packetFilters** `{type: object}`
+     - **server** `{type: array}` `{default: ["map","map_chunk","player_info","entity_metadata","entity_velocity","entity_move_look","entity_look","update_time","world_particles","unload_chunk","teams","rel_entity_move","entity_head_rotation","entity_update_attributes","block_change"]}` : Packets being sent from 2b2t to not log
+     - **bridgeClient** `{type: array}` `{default: ["position","look","position_look","arm_animation"]}` : Packets being sent from the controller to not log
+ - **server** `{type: object}`
+   - **host** `{type: string}` `{default: "connect.2b2t.org"}` : Address of the server to connect to
+   - **version** `{type: string}` `{default: "1.12.2"}` : Version of Minecraft the server is on
+   - **port** `{type: number}` `{default: 25565}` : Port of the server to connect to
+ - **proxy** `{type: object}`
+   - **whitelist** `{type: array}` : Playernames of accounts that are allowed to connect to the proxy
+   - **onlineMode** `{type: boolean}` `{default: true}` : Whether to enable online-mode on the proxy�this probably should never be touched
+   - **port** `{type: number}` `{default: 25565}` : Port on the machine to connect to the proxy
+ - **ngrok** `{type: object}`
+   - **active** `{type: boolean}` `{default: false}` : Whether to create an ngrok tunnel
+   - **authtoken** `{type: string}` `{default: ""}` : The auth token for your Ngrok.io account
+   - **region** `{type: string}` `{default: "us"}` : Tunnel region (options: 'us', 'eu', 'au', 'ap', 'sa', 'jp', or 'in')
+ - **mineflayer** `{type: object}`
+   - **active** `{type: boolean}` `{default: true}` : Whether to enable Mineflayer
+   - **autoQueueMainInterval** `{type: number}` `{default: 690}` : Time (in seconds) between every `/queue main` command   - **killAura** `{type: object}`
+     - **interval** `{type: number}` `{default: 0.69}` : Time (in seconds) between every attack attempt
+     - **blacklist** `{type: array}` `{default: ["zombie_pigman","enderman"]}` : Array of mobs that will not be attacked   - **autoEat** `{type: object}`
+     - **priority** `{type: string}` `{default: "saturation"}` : What type of food to prioritize eating (options: 'saturation', 'foodPoints', 'effectiveQuality')
+     - **startAt** `{type: number}` `{default: 19}` : Hunger level at which to start eating
+     - **bannedFood** `{type: array}` `{default: ["rotten_flesh","pufferfish","chorus_fruit","poisonous_potato","spider_eye"]}` : Foods that will not be eaten
+   - **antiAfk** `{type: object}`
+     - **actions** `{type: array}` `{default: ["rotate"]}` : Actions the proxy can do (options: 'rotate', 'walk', 'jump', 'jumpWalk', 'swingArm', 'breakBlock')
+     - **fishing** `{type: boolean}` `{default: false}` : Whether the proxy will fish
+     - **chatting** `{type: boolean}` `{default: false}` : Whether the proxy will chat
+     - **chatMessages** `{type: array}` `{default: ["!pt","!queue"]}` : Chat messages that the proxy will send if chatting is enabled
+     - **chatInterval** `{type: number}` `{default: 690420}` : Time (in milliseconds) between each chat message
+ - **experimental** `{type: object}`
+   - **spoofPlayerInfo** `{type: object}`
+     - **active** `{type: boolean}` `{default: true}` : Whether to spoof the [Player Info packet](https://wiki.vg/Protocol#Player_Info) to set a custom skin
+     - **texture** `{type: object}`
+       - **value** `{type: string}` `{default: ""}` : Base64 string of skin from https://sessionserver.mojang.com/session/minecraft/profile/<UUID\>?unsigned=false
+       - **signature** `{type: string}` `{default: ""}` : Base64 string of signed data using Yggdrasil's private key from https://sessionserver.mojang.com/session/minecraft/profile/<UUID\>?unsigned=false
+   - **spoofPing** `{type: object}`
+     - **active** `{type: boolean}` `{default: false}` : Whether to spoof the [Status Response packet](https://wiki.vg/Server_List_Ping#Status_Response) when pinging the proxy server
+     - **noResponse** `{type: boolean}` `{default: false}` : Whether to cancel the response entirely. Otherwise, the packet described in fakeResponse will be sent.
+     - **fakeResponse** `{type: object}`
+       - **version** `{type: object}`
+         - **name** `{type: string}` `{default: "1.12.2"}` : Spoofed server version
+         - **protocol** `{type: number}` `{default: 340}` : Spoofed [protocol number](https://wiki.vg/Protocol_version_numbers)
+       - **players** `{type: object}`
+         - **max** `{type: number}` `{default: 20}` : Spoofed max players
+         - **online** `{type: number}` `{default: 0}` : Spoofed number of players online
+         - **sample** `{type: array}` `{default: []}`
+             - **name** `{type: string}` : Spoofed playername
+             - **id** `{type: string}` : Spoofed player UUID
+       - **description** `{type: object}`
+         - **text** `{type: string}` `{default: "A Minecraft server"}` : Spoofed MOTD
+       - **favicon** `{type: string}` `{default: "undefined"}` : Spoofed Base64-encoded 64x64 png favicon
+   - **disconnectIfNoController** `{type: object}`
+     - **active** `{type: boolean}` `{default: false}` : Whether to disconnect if noone is controlling the proxy disconnectIfNoController.delay seconds after a controller disconnects from the proxy while it isn't in queue
+     - **delay** `{type: number}` `{default: 7}` : How long to wait (in seconds) after a controller disconnects from the proxy while it isn't in queue before disconnecting from the server
+ - **waitForControllerBeforeConnect** `{type: boolean}` `{default: false}` : Whether the proxy will wait for someone to connect to it before connecting to the server
+ - **notify** `{type: object}`
+   - **whenJoining** `{type: boolean}` `{default: true}` : Whether to send a toast notification & status webhook message when proxy joins server from queue
+   - **whenBelowQueueThreshold** `{type: boolean}` `{default: true}` : Whether to send a toast notification & status webhook message when proxy dips below position `queueThreshold` in queue
+   - **whenControlling** `{type: boolean}` `{default: false}` : Whether to send a status webhook message when a controller connects and disconnects from the proxy
+ - **noCliGui** `{type: boolean}` `{default: false}` : Whether to disable the cli gui
+ - **coordination** `{type: object}`
+   - **active** `{type: boolean}` `{default: false}` : Whether to use a [master config file and coordinator](https://github.com/Enchoseon/2based2wait/wiki/How-to-Proxy-Multiple-Accounts)
+   - **path** `{type: string}` `{default: "./../"}` : Path to the folder where the shared master-config.json and coordinator.flag files should go
