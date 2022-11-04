@@ -1,8 +1,9 @@
-**account** <samp>`{type: object}`</samp>[​](#account)
+**account** <samp>`{type: object}`</samp> [​](#account)
   - **username** <samp>`{type: string}`</samp> : The in-game playername of the account
   - **password** <samp>`{type: string}`</samp> <samp>`{default: ""}`</samp> : The password of the account (only required for Mojang accounts, leave it empty for Microsoft accounts. Microsoft accounts will just get instructions in the console to put a token into [microsoft.com/link](https://microsoft.com/link)
   - **auth** <samp>`{type: string}`</samp> <samp>`{default: "microsoft"}`</samp> : Authentication type (options: 'microsoft', 'mojang', 'offline')
-**discord** <samp>`{type: object}`</samp>[​](#discord)
+
+**discord** <samp>`{type: object}`</samp> [​](#discord)
   - **active** <samp>`{type: boolean}`</samp> <samp>`{default: false}`</samp> : Whether to send Discord webhooks
   - **webhook** <samp>`{type: object}`</samp>
     - **spam** <samp>`{type: string}`</samp> <samp>`{default: ""}`</samp> : Url of webhook to relay position in queue, new tunnels, connects/disconnects, and other spam
@@ -10,10 +11,14 @@
     - **status** <samp>`{type: string}`</samp> <samp>`{default: ""}`</samp> : Url of webhook to relay pertinent info for connecting and nothing else (e.g. joining server, low queue position)
   - **color** <samp>`{type: number}`</samp> <samp>`{default: 2123412}`</samp> : Color of Discord embeds sent to the webhooks in **decimal value** (you can use convertingcolors.com to find the decimal value of a color you want)
   - **id** <samp>`{type: string}`</samp> <samp>`{default: 0}`</samp> : ID of the Discord user or role to ping when below the queueThreshold
-**queueThreshold** <samp>`{type: number}`</samp> <samp>`{default: 21}`</samp> : Minimum queue position before toast notifications & Discord pings start getting sent[​](#queuethreshold)
-**reconnectInterval** <samp>`{type: number}`</samp> <samp>`{default: 69}`</samp> : Time (in seconds) between each reconnection attempt (see: [How to Auto-Reconnect with Supervisor](https://github.com/Enchoseon/2based2wait/wiki/How-to-Auto-Reconnect-with-Supervisor))[​](#reconnectinterval)
-**uncleanDisconnectInterval** <samp>`{type: number}`</samp> <samp>`{default: 420}`</samp> : Time (in seconds) proxy will go without getting a single packet from 2B2T before assuming it was uncleanly disconnected and initiating a reconnect attempt[​](#uncleandisconnectinterval)
-**log** <samp>`{type: object}`</samp>[​](#log)
+
+**queueThreshold** <samp>`{type: number}`</samp> <samp>`{default: 21}`</samp> : Minimum queue position before toast notifications & Discord pings start getting sent [​](#queuethreshold)
+
+**reconnectInterval** <samp>`{type: number}`</samp> <samp>`{default: 69}`</samp> : Time (in seconds) between each reconnection attempt (see: [How to Auto-Reconnect with Supervisor](https://github.com/Enchoseon/2based2wait/wiki/How-to-Auto-Reconnect-with-Supervisor)) [​](#reconnectinterval)
+
+**uncleanDisconnectInterval** <samp>`{type: number}`</samp> <samp>`{default: 420}`</samp> : Time (in seconds) proxy will go without getting a single packet from 2B2T before assuming it was uncleanly disconnected and initiating a reconnect attempt [​](#uncleandisconnectinterval)
+
+**log** <samp>`{type: object}`</samp> [​](#log)
   - **active** <samp>`{type: object}`</samp> : Settings for which logging categories should be enabled
     - **error** <samp>`{type: boolean}`</samp> <samp>`{default: true}`</samp> : Whether to log errors
     - **proxy** <samp>`{type: boolean}`</samp> <samp>`{default: true}`</samp> : Whether to log proxy status (e.g. connecting to server, starting Mineflayer, etc.)
@@ -30,19 +35,23 @@
     - **memLevel** <samp>`{type: number}`</samp> <samp>`{default: 9}`</samp> : How much memory to allocate to the internal compression state between 1 and 9. Higher values result in better compression ratio and speed at the expense of memory usage
     - **windowBits** <samp>`{type: number}`</samp> <samp>`{default: 15}`</samp> : How much memory to allocate to the history buffer between 8 and 15. Higher values result in better compression ratio at the expense of memory usage
   - **alwaysIncrement** <samp>`{type: boolean}`</samp> <samp>`{default: false}`</samp> : Whether to increment the log file every session (can lead to thousands of 1kb log files in production, but is pretty useful when rapidly testing during development)
-**server** <samp>`{type: object}`</samp> : Settings for how the proxy connects to the server[​](#server)
+
+**server** <samp>`{type: object}`</samp> : Settings for how the proxy connects to the server [​](#server)
   - **host** <samp>`{type: string}`</samp> <samp>`{default: "connect.2b2t.org"}`</samp> : Address of the server to connect to
   - **version** <samp>`{type: string}`</samp> <samp>`{default: "1.12.2"}`</samp> : Version of Minecraft the server is on 
   - **port** <samp>`{type: number}`</samp> <samp>`{default: 25565}`</samp> : Port of the server to connect to
-**proxy** <samp>`{type: object}`</samp> : Settings for how you connect to the proxy[​](#proxy)
+
+**proxy** <samp>`{type: object}`</samp> : Settings for how you connect to the proxy [​](#proxy)
   - **whitelist** <samp>`{type: array}`</samp> : Playernames of accounts that are allowed to connect to the proxy
   - **onlineMode** <samp>`{type: boolean}`</samp> <samp>`{default: true}`</samp> : Whether to enable online-mode on the proxy. This probably should never be touched
   - **port** <samp>`{type: number}`</samp> <samp>`{default: 25565}`</samp> : Port on the machine to connect to the proxy
-**ngrok** <samp>`{type: object}`</samp> : Settings for ngrok tunneling[​](#ngrok)
+
+**ngrok** <samp>`{type: object}`</samp> : Settings for ngrok tunneling [​](#ngrok)
   - **active** <samp>`{type: boolean}`</samp> <samp>`{default: false}`</samp> : Whether to create an ngrok tunnel
   - **authtoken** <samp>`{type: string}`</samp> <samp>`{default: ""}`</samp> : The auth token for your Ngrok.io account
   - **region** <samp>`{type: string}`</samp> <samp>`{default: "us"}`</samp> : Tunnel region (options: 'us', 'eu', 'au', 'ap', 'sa', 'jp', or 'in')
-**mineflayer** <samp>`{type: object}`</samp> : Settings for the mineflayer bot[​](#mineflayer)
+
+**mineflayer** <samp>`{type: object}`</samp> : Settings for the mineflayer bot [​](#mineflayer)
   - **active** <samp>`{type: boolean}`</samp> <samp>`{default: true}`</samp> : Whether to enable Mineflayer
   - **autoQueueMainInterval** <samp>`{type: number}`</samp> <samp>`{default: 690}`</samp> : Time (in seconds) between every `/queue main` command
   - **killAura** <samp>`{type: object}`</samp> : Settings for killaura
@@ -58,7 +67,8 @@
     - **chatting** <samp>`{type: boolean}`</samp> <samp>`{default: false}`</samp> : Whether the proxy will chat
     - **chatMessages** <samp>`{type: array}`</samp> <samp>`{default: ["!pt","!queue"]}`</samp> : Chat messages that the proxy will send if chatting is enabled
     - **chatInterval** <samp>`{type: number}`</samp> <samp>`{default: 690420}`</samp> : Time (in milliseconds) between each chat message
-**experimental** <samp>`{type: object}`</samp> : Settings for experimental features that may be more unstable in resource usage and/or server and version parity[​](#experimental)
+
+**experimental** <samp>`{type: object}`</samp> : Settings for experimental features that may be more unstable in resource usage and/or server and version parity [​](#experimental)
   - **spoofPlayerInfo** <samp>`{type: object}`</samp>
     - **active** <samp>`{type: boolean}`</samp> <samp>`{default: true}`</samp> : Whether to spoof the [Player Info packet](https://wiki.vg/Protocol#Player_Info) to set a custom skin
     - **texture** <samp>`{type: object}`</samp>
@@ -91,12 +101,16 @@
       - **windowBits** <samp>`{type: number}`</samp> <samp>`{default: 15}`</samp> : How much memory to allocate to the history buffer between 8 and 15. Higher values result in better compression ratio at the expense of memory usage
   - **maxThreadpool** <samp>`{type: object}`</samp>
     - **active** <samp>`{type: boolean}`</samp> <samp>`{default: true}`</samp> : Whether to set UV_THREADPOOL_SIZE to use all possible CPU logic cores
-**waitForControllerBeforeConnect** <samp>`{type: boolean}`</samp> <samp>`{default: false}`</samp> : Whether the proxy will wait for someone to take control before it connects to the server[​](#waitforcontrollerbeforeconnect)
-**notify** <samp>`{type: object}`</samp> : Settings for what the proxy will send notifications about[​](#notify)
+
+**waitForControllerBeforeConnect** <samp>`{type: boolean}`</samp> <samp>`{default: false}`</samp> : Whether the proxy will wait for someone to take control before it connects to the server [​](#waitforcontrollerbeforeconnect)
+
+**notify** <samp>`{type: object}`</samp> : Settings for what the proxy will send notifications about [​](#notify)
   - **whenJoining** <samp>`{type: boolean}`</samp> <samp>`{default: true}`</samp> : Whether to send a toast notification and status webhook message when the proxy joins the server from queue
   - **whenBelowQueueThreshold** <samp>`{type: boolean}`</samp> <samp>`{default: true}`</samp> : Whether to send a toast notification and status webhook message when the proxy dips below position `queueThreshold` in queue
   - **whenControlling** <samp>`{type: boolean}`</samp> <samp>`{default: false}`</samp> : Whether to send a status webhook message when a controller connects and disconnects from the proxy
-**noCliGui** <samp>`{type: boolean}`</samp> <samp>`{default: false}`</samp> : Whether to disable the cli gui[​](#nocligui)
-**coordination** <samp>`{type: object}`</samp> : Settings for coordinating multiple proxies[​](#coordination)
+
+**noCliGui** <samp>`{type: boolean}`</samp> <samp>`{default: false}`</samp> : Whether to disable the cli gui [​](#nocligui)
+
+**coordination** <samp>`{type: object}`</samp> : Settings for coordinating multiple proxies [​](#coordination)
   - **active** <samp>`{type: boolean}`</samp> <samp>`{default: false}`</samp> : Whether to use a [master config file and coordinator](https://github.com/Enchoseon/2based2wait/wiki/How-to-Proxy-Multiple-Accounts)
   - **path** <samp>`{type: string}`</samp> <samp>`{default: "./../"}`</samp> : Path to the folder where the shared master-config.json and coordinator.flag files should go
