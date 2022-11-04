@@ -32,11 +32,11 @@
    - **alwaysIncrement** <samp>`{type: boolean}`</samp> <samp>`{default: false}`</samp> : Whether to increment the log file every session (can lead to thousands of 1kb log files in production, but is pretty useful when rapidly testing during development)
  - **server** <samp>`{type: object}`</samp> : Settings for how the proxy connects to the server
    - **host** <samp>`{type: string}`</samp> <samp>`{default: "connect.2b2t.org"}`</samp> : Address of the server to connect to
-   - **version** <samp>`{type: string}`</samp> <samp>`{default: "1.12.2"}`</samp> : Version of Minecraft the server is on
+   - **version** <samp>`{type: string}`</samp> <samp>`{default: "1.12.2"}`</samp> : Version of Minecraft the server is on 
    - **port** <samp>`{type: number}`</samp> <samp>`{default: 25565}`</samp> : Port of the server to connect to
  - **proxy** <samp>`{type: object}`</samp> : Settings for how you connect to the proxy
    - **whitelist** <samp>`{type: array}`</samp> : Playernames of accounts that are allowed to connect to the proxy
-   - **onlineMode** <samp>`{type: boolean}`</samp> <samp>`{default: true}`</samp> : Whether to enable online-mode on the proxy�this probably should never be touched
+   - **onlineMode** <samp>`{type: boolean}`</samp> <samp>`{default: true}`</samp> : Whether to enable online-mode on the proxy. This probably should never be touched
    - **port** <samp>`{type: number}`</samp> <samp>`{default: 25565}`</samp> : Port on the machine to connect to the proxy
  - **ngrok** <samp>`{type: object}`</samp> : Settings for ngrok tunneling
    - **active** <samp>`{type: boolean}`</samp> <samp>`{default: false}`</samp> : Whether to create an ngrok tunnel
@@ -54,7 +54,7 @@
      - **bannedFood** <samp>`{type: array}`</samp> <samp>`{default: ["rotten_flesh","pufferfish","chorus_fruit","poisonous_potato","spider_eye"]}`</samp> : Foods that will not be eaten
    - **antiAfk** <samp>`{type: object}`</samp> : Settings for antiafk
      - **actions** <samp>`{type: array}`</samp> <samp>`{default: ["rotate"]}`</samp> : Actions the proxy can do (options: 'rotate', 'walk', 'jump', 'jumpWalk', 'swingArm', 'breakBlock')
-     - **fishing** <samp>`{type: boolean}`</samp> <samp>`{default: false}`</samp> : Whether the proxy will fish
+     - **fishing** <samp>`{type: boolean}`</samp> <samp>`{default: false}`</samp> : Whether the proxy will fish. The account must be standing in water and have a fishing rod to autofish.
      - **chatting** <samp>`{type: boolean}`</samp> <samp>`{default: false}`</samp> : Whether the proxy will chat
      - **chatMessages** <samp>`{type: array}`</samp> <samp>`{default: ["!pt","!queue"]}`</samp> : Chat messages that the proxy will send if chatting is enabled
      - **chatInterval** <samp>`{type: number}`</samp> <samp>`{default: 690420}`</samp> : Time (in milliseconds) between each chat message
