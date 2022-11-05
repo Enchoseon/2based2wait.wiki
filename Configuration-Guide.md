@@ -19,7 +19,7 @@
 
 **reconnectInterval** <samp>`{type: number}`</samp> <samp>`{default: 69}`</samp> : Time (in seconds) between each reconnection attempt (see: [How to Auto-Reconnect with Supervisor](https://github.com/Enchoseon/2based2wait/wiki/How-to-Auto-Reconnect-with-Supervisor))
 
-**uncleanDisconnectInterval** <samp>`{type: number}`</samp> <samp>`{default: 420}`</samp> : Time (in seconds) proxy will go without getting a single packet from 2B2T before assuming it was uncleanly disconnected and initiating a reconnect attempt
+**uncleanDisconnectInterval** <samp>`{type: number}`</samp> <samp>`{default: 196}`</samp> : Time (in seconds) proxy will go without getting a single packet from 2B2T before assuming it was uncleanly disconnected and initiating a reconnect attempt
 
 **log** <samp>`{type: object}`</samp>
   - **active** <samp>`{type: object}`</samp> : Settings for which logging categories should be enabled
