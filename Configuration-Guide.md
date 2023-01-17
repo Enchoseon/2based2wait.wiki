@@ -47,7 +47,7 @@
 **proxy** <samp>`{type: object}`</samp> : Settings for how you connect to the proxy
   - **whitelist** <samp>`{type: array}`</samp> : Playernames of accounts that are allowed to connect to the proxy
   - **onlineMode** <samp>`{type: boolean}`</samp> <samp>`{default: true}`</samp> : Whether to enable online-mode on the proxy. This probably should never be touched
-  - **loopbackAddress** <samp>`{type: string}`</samp> <samp>`{default: "127.0.0.1"}`</samp> : Loopback address to connect to the proxy. (options: '127.0.0.1', 'localhost', '0.0.0.0')
+  - **loopbackAddress** <samp>`{type: string}`</samp> <samp>`{default: "127.0.0.1"}`</samp> : Loopback address to connect to the proxy. (options: '127.0.0.1', 'localhost', '0.0.0.0', '::1')
   - **port** <samp>`{type: number}`</samp> <samp>`{default: 25565}`</samp> : Port on the machine to connect to the proxy
 
 **ngrok** <samp>`{type: object}`</samp> : Settings for ngrok tunneling
