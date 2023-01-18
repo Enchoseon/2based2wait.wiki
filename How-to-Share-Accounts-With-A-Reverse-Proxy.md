@@ -1,8 +1,6 @@
-Want to share proxy accounts without opening up ports on your machine and sharing its ip?
+2based2wait can share proxy accounts without opening up ports on your machine or sharing its IP address via plug-and-play integration with [Ngrok.io](https://ngrok.com), a globally distributed reverse proxy.
 
-You'll be happy to hear that 2based2wait comes ready to plug-and-play with [Ngrok.io](https://ngrok.com), a globally distributed reverse proxy.
-
-To begin, you'll need to get a free [Ngrok.io](https://ngrok.com) account and get its authtoken.
+All you need to start is a free [Ngrok.io](https://ngrok.com) account and its authtoken.
 
  - **ngrok** `{type: object}`
    - **active** `{type: boolean}` `{default: false}` : Set this to true to enable ngrok tunneling.
@@ -11,4 +9,4 @@ To begin, you'll need to get a free [Ngrok.io](https://ngrok.com) account and ge
 
 ---
 
-*__Note__: A free ngrok account can only have 1 authtoken. So if you want to share multiple accounts you'll have to create multiple ngrok accounts, [self-host your own solution](https://github.com/anderspitman/awesome-tunneling), or [upgrade your ngrok account](https://ngrok.com/pricing) to allow creating multiple authtokens. The latter option is incredibly expensive and not recommended. You also may or may not have luck with a dynamic DNS provider like [noip.com](https://www.noip.com/).*
+*__Note__: A free ngrok account can only have 1 authtoken. So if you want to share multiple accounts you'll either have to create multiple ngrok accounts, [self-host your own solution](https://github.com/anderspitman/awesome-tunneling), or [upgrade your ngrok account](https://ngrok.com/pricing) to allow creating multiple authtokens. The latter option is prohibitively expensive and not recommended. You also may or may not have luck with a dynamic DNS provider like [noip.com](https://www.noip.com/).*
