@@ -1,4 +1,4 @@
-By default, 2based2wait is meant to handle prioless accounts that are connected to 2b2t 24/7, spending most of their time sitting through queue.
+By default, 2based2wait is configured to handle prioless accounts that are connected to 2b2t 24/7, spending most of their time sitting through queue.
 
 However, if you want to set up an account(s) with priority queue, there are a few things you should configure in your `config.json` file:
  - **waitForControllerBeforeConnect** `{type: boolean}` `{default: false}` : Set this to true so that the proxy will only connect to 2b2t when someone connects to the proxy, as opposed to staying online 24/7 and wasting bandwidth.
