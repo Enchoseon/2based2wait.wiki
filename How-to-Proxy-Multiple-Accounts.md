@@ -2,7 +2,7 @@ This is not a guide on sharing accounts. For that, read: [How to Share Accounts 
 
 If you're proxying multiple accounts you probably want all your proxies to share the same logging, whitelist, and webhook settings.
 
-This is where a master configuration file comes in handy. Just enable it in each proxy (set `config.coordination.active` to `true`), create a json file named `master-config.json`, and place it in (`config.coordination.path`, which defaults to `"./../"`).
+This is where a master configuration file comes in handy. Just enable it in each proxy (set `config.coordination.active` to `true`), create a json file named `master-config.json`, and place it in `config.coordination.path` (default location is `"./../"`).
 
 I recommend a folder structure like this:
 
