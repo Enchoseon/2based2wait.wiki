@@ -28,6 +28,7 @@
     - **chat** <samp>`{type: boolean}`</samp> <samp>`{default: true}`</samp> : Whether to log chat
     - **bridgeClientPackets** <samp>`{type: boolean}`</samp> <samp>`{default: true}`</samp> : Whether to log packets being sent from the controller to the proxy
     - **serverPackets** <samp>`{type: boolean}`</samp> <samp>`{default: true}`</samp> : Whether to log packets being sent from 2b2t to the proxy
+    - **mineflayer** <samp>`{type: boolean}`</samp> <samp>`{default: false}`</samp> : Whether to log high-level Mineflayer events, if the Mineflayer bot is active (e.g. player join/leave, items, etc.)
   - **cutoff** <samp>`{type: number}`</samp> <samp>`{default: 69000}`</samp> : Maximum size a log file can be (in bytes) before it gets split up
   - **packetFilters** <samp>`{type: object}`</samp> : Settings for which packets we shouldn't log
     - **server** <samp>`{type: array}`</samp> <samp>`{default: ["map","map_chunk","player_info","entity_metadata","entity_velocity","entity_move_look","entity_look","update_time","world_particles","unload_chunk","teams","rel_entity_move","entity_head_rotation","entity_update_attributes","block_change"]}`</samp> : Packets being sent from 2b2t to not log
@@ -45,6 +46,7 @@
   - **port** <samp>`{type: number}`</samp> <samp>`{default: 25565}`</samp> : Port of the server to connect to
 
 **proxy** <samp>`{type: object}`</samp> : Settings for how you connect to the proxy
+  - **active** <samp>`{type: boolean}`</samp> <samp>`{default: true}`</samp> : Whether to allow players to control the account by connecting through a tunnel
   - **whitelist** <samp>`{type: array}`</samp> : Playernames of accounts that are allowed to connect to the proxy
   - **onlineMode** <samp>`{type: boolean}`</samp> <samp>`{default: true}`</samp> : Whether to enable online-mode on the proxy. This probably should never be touched
   - **loopbackAddress** <samp>`{type: string}`</samp> <samp>`{default: "127.0.0.1"}`</samp> : Loopback address to connect to the proxy. (options: '127.0.0.1', 'localhost', '0.0.0.0', '::1')
